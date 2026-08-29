@@ -14,7 +14,7 @@ category.
 
 | Skill | What it does |
 |---|---|
-| [`dialectical-analysis`](data-analysis/dialectical-analysis/) | Full end-to-end dialectical analysis of any topic: thesis → antithesis → synthesis, researched across multiple points of view against primary sources, every number provenance-audited, self-judged (no human gates), told through story-driven visualizations. Publishes to [dialecticaldata.com](https://dialecticaldata.com), or produces a standalone report with `--report-only`. |
+| [`dialectical-analysis`](data-analysis/dialectical-analysis/) | Full end-to-end dialectical analysis of any topic: thesis → antithesis → synthesis, researched across multiple points of view against primary sources, every number provenance-audited, self-judged (no human gates), told through an animated, story-driven HTML report. |
 
 ## Using a skill
 
