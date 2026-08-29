@@ -16,6 +16,12 @@ category.
 |---|---|
 | [`dialectical-analysis`](data-analysis/dialectical-analysis/) | Full end-to-end dialectical analysis of any topic: thesis → antithesis → synthesis, researched across multiple points of view against primary sources, every number provenance-audited, self-judged (no human gates), told through an animated, story-driven HTML report. |
 
+### 🎨 Web Design
+
+| Skill | What it does |
+|---|---|
+| [`web-design`](web-design/web-design/) | Design and build distinctive, production-grade web interfaces — aesthetic direction that reads the brief instead of defaulting to templates, token systems, layout/copy craft rules, choreographed 60fps motion with tiered reduced-motion accessibility, and generative/ASCII/WebGL signature moments. Consolidated from a working library of 14 design-engineering skills. |
+
 ## Using a skill
 
 Point Claude Code (or any skill-aware agent) at the skill folder, or copy it
