@@ -2,8 +2,8 @@
 
 Site mode is the default when the repo is available at
 `~/Hermes/dialectical-data` (Alex's environment). The contract: the phrase
-"dialectical analysis of <topic>" means run the skill end-to-end and publish
-with the v2 tag, unless "--report-only" / "don't publish" was said.
+"dialectical analysis of <topic>" means run the skill end-to-end and publish,
+unless "--report-only" / "don't publish" was said.
 
 ## Steps
 
@@ -11,10 +11,11 @@ with the v2 tag, unless "--report-only" / "don't publish" was said.
    the site's schema (`site/src/content.config.ts`). Required frontmatter
    varies by format (single/comparison/deepdive) — read the schema, don't
    guess. Data files go in `site/src/content/analyses/<slug>/data/`.
-2. **Set `skill: v2`** in frontmatter. This renders the
-   "V2 DIALECTICAL ANALYSIS SKILL" tag (SkillTag component) in the hero and
-   the v2 provenance line in the footer automatically. Omitting it defaults
-   to v1 — wrong for new work from this skill.
+2. **Set `skill: v2`** in frontmatter (the site's internal marker for this
+   skill's output — the value is config, not public copy). It renders the
+   "DIALECTICAL ANALYSIS SKILL" tag in the hero and this skill's provenance
+   line in the footer. Omitting it marks the page as legacy-era output —
+   wrong for new work from this skill.
 3. **Design-variety pass**: read `DESIGN-LEDGER.md` (repo root) and pick
    `theme` / `heroStyle` / `motif` differing from the previous analysis in
    ≥2 of {theme, heroStyle, motif, bespoke moment}; never reuse the previous
@@ -35,7 +36,7 @@ with the v2 tag, unless "--report-only" / "don't publish" was said.
 8. **Report the live URL** (`https://dialecticaldata.com/analyses/<slug>/`)
    after confirming it returns 200.
 
-## House rules that survive from v1 (still binding)
+## House rules (binding)
 
 - Never touch `--series-*`, `--seq-*`, `--div-*`, `--verdict-*`, or
   ink/surface/grid tokens — chart-data and verdict colors are constant

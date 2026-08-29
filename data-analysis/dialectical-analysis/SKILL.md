@@ -1,17 +1,15 @@
 ---
 name: dialectical-analysis
-description: "Run a full end-to-end dialectical analysis of any topic: frame the beliefs in play, research multiple points of view against primary sources, test claims against validated data, and tell the result through clean story-driven visualizations. Use whenever the user says 'dialectical analysis of X', asks to put a belief on trial, fact-check a common claim with data, compare rivals axis by axis, settle an 'X vs Y' debate, or wants a data-driven deep dive on a topic — even if they don't use the word 'dialectical'. Self-judging (no human gates); publishes to dialecticaldata.com with the v2 skill tag, or produces a standalone report with --report-only."
+description: "Run a full end-to-end dialectical analysis of any topic: frame the beliefs in play, research multiple points of view against primary sources, test claims against validated data, and tell the result through clean story-driven visualizations. Use whenever the user says 'dialectical analysis of X', asks to put a belief on trial, fact-check a common claim with data, compare rivals axis by axis, settle an 'X vs Y' debate, or wants a data-driven deep dive on a topic — even if they don't use the word 'dialectical'. Self-judging (no human gates); publishes to dialecticaldata.com with its skill tag, or produces a standalone report with --report-only."
 ---
 
-# Dialectical Analysis — v2
+# Dialectical Analysis
 
 Thesis, antithesis, synthesis — applied to real questions with real data.
 
-The v1 predecessor (dialectical-data's `auto-analysis`) proved the pipeline:
-research → human gates → build → publish. v2 removes the gates and replaces
-them with built-in adversarial judgment: every phase produces something, and
-every phase's output is attacked before the next phase consumes it. Be your
-own opposing counsel, in writing.
+No human approval gates: the method is built-in adversarial judgment. Every
+phase produces something, and every phase's output is attacked before the
+next phase consumes it. Be your own opposing counsel, in writing.
 
 ## Invocation
 
@@ -118,7 +116,7 @@ Run three adversarial passes over the finished piece, in writing:
   evidence / synthesis, charts embedded, sources + methodology +
   limitations + deviations appended.
 - **Site mode**: follow `references/site-integration.md` to publish on
-  dialecticaldata.com with the v2 skill tag.
+  dialecticaldata.com with the skill's tag.
 - Always end with a run report: topic, format, verdict/tally, perspectives
   addressed, deviations, and anything you were less than fully confident
   about — stated plainly, not buried.
@@ -132,15 +130,15 @@ Run three adversarial passes over the finished piece, in writing:
 perspectives: popular wellness belief, occupational-health consensus,
 informed skeptic (RCT meta-analyses); verdict `mixed`; hero withholds the
 verdict; charts follow the decision tree (effect sizes → dot plot with CIs,
-adoption over time → line); provenance log backing every number; V2
-DIALECTICAL ANALYSIS SKILL tag rendered from `skill: v2` frontmatter.
+adoption over time → line); provenance log backing every number; DIALECTICAL
+ANALYSIS SKILL tag rendered from the skill frontmatter field.
 
 ## What this skill deliberately does NOT do
 
 - No human gates or approval pauses — judgment is built in (Phase 6). The
   Phase 1 hard stop escalates instead of guessing.
-- No social/video pipeline — that was v1 machinery; it becomes its own
-  downstream skill if wanted later.
+- No social/video pipeline — that becomes its own downstream skill if wanted
+  later.
 - No forced verdicts — ties, "mixed," "the data doesn't exist," and "the
   popular belief is simply correct" are all first-class outcomes.
 - No invented numbers, ever. A figure without provenance doesn't ship. If a
