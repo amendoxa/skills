@@ -1,6 +1,6 @@
 ---
 name: dialectical-analysis
-description: "Run a full end-to-end dialectical analysis of any topic: frame the beliefs in play, research multiple points of view against primary sources, test claims against validated data, and tell the result through clean story-driven visualizations. Use whenever the user says 'dialectical analysis of X', asks to put a belief on trial, fact-check a common claim with data, compare rivals axis by axis, settle an 'X vs Y' debate, or wants a data-driven deep dive on a topic — even if they don't use the word 'dialectical'. Self-judging (no human gates); publishes to dialecticaldata.com with its skill tag, or produces a standalone report with --report-only."
+description: "Run a full end-to-end dialectical analysis of any topic: frame the beliefs in play, research multiple points of view against primary sources, test claims against validated data, and tell the result through an animated, story-driven HTML report. Use whenever the user says 'dialectical analysis of X', asks to put a belief on trial, fact-check a common claim with data, compare rivals axis by axis, settle an 'X vs Y' debate, or wants a data-driven deep dive on a topic — even if they don't use the word 'dialectical'. Self-judging (no human gates). Output: a single self-contained HTML report."
 ---
 
 # Dialectical Analysis
@@ -13,12 +13,13 @@ next phase consumes it. Be your own opposing counsel, in writing.
 
 ## Invocation
 
-- `dialectical analysis of <topic>` — full run; publishes when the site repo
-  is available (see Integration below), otherwise falls back to report mode.
-- `--report-only` (or "don't publish") — same rigor, output is a standalone
-  markdown/HTML report.
+- `dialectical analysis of <topic>` — full run, ending in a standalone HTML
+  report (see `references/html-report.md` for the output contract).
 - The topic can be a belief ("everyone knows X"), a matchup ("X vs Y"), or a
   subject to map ("everything measurable about X").
+- Downstream integrations (publishing the result into a site or CMS) are
+  environment-specific extensions layered on top of the report — they don't
+  change the method.
 
 ## The Method
 
@@ -92,11 +93,14 @@ Pick in Phase 1 from the topic's phrasing. Ambiguous → `single`.
   it in the visuals, not just the prose.
 
 ### Phase 5 — Visualize
-Read `references/chart-selection.md` before building any chart — it holds
-the data-shape → chart decision tree, composition rules, and the
-signature-moment discipline. The short version: every chart earns its place
-by advancing the argument; order sections by surprise; the synthesis gets
-the single strongest visual on the page.
+Read `references/visual-language.md` before building any chart. It holds
+two things: the data-shape → chart decision tree, and — just as binding —
+the **anti-flatness rules**. A page of correct-but-uniform charts fails
+this phase. Every analysis must vary its visuals along all four axes
+(type, size, color, motion), give exactly one chart hero scale, and animate
+data into view. The reference exists because past runs produced pages where
+every chart was the same height, the same color, and static — technically
+right, visually dead.
 
 ### Phase 6 — Judge (replaces all human gates)
 Run three adversarial passes over the finished piece, in writing:
@@ -107,16 +111,16 @@ Run three adversarial passes over the finished piece, in writing:
 2. **Number audit, round 2** — every stat in final prose and every chart
    value cross-checked against the provenance log. Exact matches only.
 3. **Visual QA** — render at desktop and ~390px mobile width; check label
-   collisions, clipped marks, console errors, color-token compliance,
-   reduced-motion behavior. One fix attempt per bug; a surviving bug
-   downgrades the run to report-only, with the bug noted.
+   collisions, clipped marks, console errors, reduced-motion behavior — and
+   run the flatness check from `references/visual-language.md` (four-axis
+   variety, one hero, motion present). One fix attempt per bug; a surviving
+   bug is reported honestly with the deliverable.
 
 ### Phase 7 — Deliver
-- **Report mode**: self-contained markdown/HTML — thesis / antithesis /
-  evidence / synthesis, charts embedded, sources + methodology +
-  limitations + deviations appended.
-- **Site mode**: follow `references/site-integration.md` to publish on
-  dialecticaldata.com with the skill's tag.
+- Produce the standalone HTML report per `references/html-report.md`:
+  one self-contained file — hero with the open loop, thesis / antithesis /
+  synthesis sections, animated charts, verdict, sources + methodology +
+  limitations + deviations. Opens directly in a browser, no build step.
 - Always end with a run report: topic, format, verdict/tally, perspectives
   addressed, deviations, and anything you were less than fully confident
   about — stated plainly, not buried.
@@ -125,20 +129,17 @@ Run three adversarial passes over the finished piece, in writing:
 
 **Input:** "dialectical analysis of whether standing desks actually improve health"
 
-**Output (site mode):** a published analysis at
-`dialecticaldata.com/analyses/standing-desks-health/` — format `single`;
-perspectives: popular wellness belief, occupational-health consensus,
-informed skeptic (RCT meta-analyses); verdict `mixed`; hero withholds the
-verdict; charts follow the decision tree (effect sizes → dot plot with CIs,
-adoption over time → line); provenance log backing every number; DIALECTICAL
-ANALYSIS SKILL tag rendered from the skill frontmatter field.
+**Output:** `standing-desks-health.html` — format `single`; perspectives:
+popular wellness belief, occupational-health consensus, informed skeptic
+(RCT meta-analyses); verdict `mixed`, withheld until the synthesis; charts
+follow the visual language (hero-scale effect-size dot plot with animated
+CIs, small-multiple adoption trends, one count-up stat); every number backed
+by the provenance log; sources, methodology, limitations appended.
 
 ## What this skill deliberately does NOT do
 
 - No human gates or approval pauses — judgment is built in (Phase 6). The
   Phase 1 hard stop escalates instead of guessing.
-- No social/video pipeline — that becomes its own downstream skill if wanted
-  later.
 - No forced verdicts — ties, "mixed," "the data doesn't exist," and "the
   popular belief is simply correct" are all first-class outcomes.
 - No invented numbers, ever. A figure without provenance doesn't ship. If a
